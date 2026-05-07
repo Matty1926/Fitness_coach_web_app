@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#01696f"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Fitness Coach"/>
+  <title>Fitness Coach</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+      --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+      --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+      --color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#edeae5;
+      --color-border:#d4d1ca;--color-divider:#dcd9d5;--color-text:#28251d;--color-text-muted:#6f6d67;
+      --color-text-faint:#9d9b96;--color-primary:#01696f;--color-primary-hover:#0c4e54;
+      --color-primary-highlight:#cedcd8;--color-success:#437a22;--color-orange:#da7101;
+      --color-blue:#006494;--color-warning:#964219;
+      --radius-sm:.375rem;--radius-md:.75rem;--radius-lg:1rem;--radius-xl:1.25rem;--radius-full:9999px;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 10px 30px rgba(0,0,0,.08);--shadow-lg:0 18px 50px rgba(0,0,0,.12);
+      --font-body:'Satoshi',system-ui,sans-serif;--font-display:'Cabinet Grotesk','Satoshi',sans-serif;
+      --nav-h:78px;
+    }
+    [data-theme="dark"]{
+      --color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-surface-offset:#252320;
+      --color-border:#393836;--color-divider:#2d2b28;--color-text:#ece7df;--color-text-muted:#b3aea6;
+      --color-text-faint:#7f7b74;--color-primary:#4f98a3;--color-primary-hover:#227f8b;
+      --color-primary-highlight:#313b3b;--color-success:#6daa45;--color-orange:#fdab43;
+      --color-blue:#5591c7;--color-warning:#bb653b;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.25);--shadow-md:0 12px 30px rgba(0,0,0,.28);--shadow-lg:0 18px 50px rgba(0,0,0,.34);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:none;scroll-behavior:smooth}
+    body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;color:var(--color-text);background:var(--color-bg);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--space-4))}
+    img,iframe,svg{display:block;max-width:100%}
+    button,a{font:inherit;color:inherit}
+    a{text-decoration:none}
+    .app{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + var(--space-4)) var(--space-4) 0}
+    .topbar{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top);backdrop-filter:blur(14px);background:color-mix(in srgb,var(--color-bg) 84%,transparent);border-bottom:1px solid var(--color-divider);margin:-1rem -1rem 0}
+    .topbar-inner{max-width:900px;margin:0 auto;padding:var(--space-3) var(--space-4);display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+    .brand{display:flex;align-items:center;gap:var(--space-3)}
+    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--color-primary),var(--color-blue));display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-md)}
+    .logo svg{width:24px;height:24px}
+    .brand h1{font-family:var(--font-display);font-size:var(--text-lg);line-height:1}
+    .brand p{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .topbar-btns{display:flex;gap:8px}
+    .icon-btn{min-width:44px;min-height:44px;border-radius:14px;border:1px solid var(--color-border);background:var(--color-surface);display:grid;place-items:center;cursor:pointer}
+    .hero{padding:var(--space-6) 0 var(--space-5);display:grid;gap:var(--space-4)}
+    .hero-card{background:linear-gradient(180deg,var(--color-surface),var(--color-surface-2));border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-5);box-shadow:var(--shadow-md);display:grid;gap:var(--space-4)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-primary);font-weight:700}
+    .hero h2{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05;max-width:12ch}
+    .hero p{color:var(--color-text-muted);max-width:56ch}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)}
+    .stat{padding:var(--space-4);background:var(--color-bg);border-radius:var(--radius-lg);border:1px solid var(--color-divider)}
+    .stat strong{display:block;font-size:var(--text-lg);font-family:var(--font-display)}
+    .stat span{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .section{padding:var(--space-6) 0;display:grid;gap:var(--space-4)}
+    .section h3{font-family:var(--font-display);font-size:var(--text-lg)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-3);flex-wrap:wrap}
+    .section-head p{color:var(--color-text-muted);font-size:var(--text-sm)}
+    .card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-4);box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+    .grid{display:grid;gap:var(--space-4)}
+    .days{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .day-card{display:grid;gap:var(--space-3);position:relative;overflow:hidden}
+    /* TODAY HIGHLIGHT */
+    .today-card{border-color:var(--color-primary)!important;box-shadow:0 0 0 2px var(--color-primary-highlight),var(--shadow-md)!important}
+    .today-badge{background:var(--color-primary);color:#fff}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:.45rem .8rem;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:700;background:var(--color-primary-highlight);color:var(--color-primary)}
+    .day-card h4{font-size:var(--text-base);font-weight:700}
+    .day-card ul{display:grid;gap:10px;list-style:none}
+    /* MEAL ITEMS */
+    .meal-li{padding:12px;border-radius:14px;background:var(--color-bg);border:1px solid var(--color-divider);display:flex;align-items:start;gap:10px;transition:opacity .2s}
+    .meal-li.done-meal{opacity:.5}
+    .meal-li.done-meal .meal-content{text-decoration:line-through;color:var(--color-text-faint)}
+    .meal-check{width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--color-border);background:var(--color-surface);cursor:pointer;display:grid;place-items:center;transition:all .15s}
+    .meal-check:hover{border-color:var(--color-primary)}
+    .meal-check.checked{background:var(--color-success);border-color:var(--color-success)}
+    .meal-check svg{display:none;width:14px;height:14px;stroke:#fff}
+    .meal-check.checked svg{display:block}
+    .meal-content{flex:1}
+    .meal-time,.exercise-meta{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-faint);font-weight:700}
+    /* EXERCISE CARDS */
+    .exercise-card{display:grid;gap:var(--space-4)}
+    .exercise-top{display:flex;justify-content:space-between;gap:var(--space-3);align-items:start;flex-wrap:wrap}
+    .exercise-card iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000}
+    .tips{display:grid;gap:10px}
+    .tips li{margin-left:1rem;color:var(--color-text-muted)}
+    .exercise-actions{display:flex;gap:8px;flex-wrap:wrap}
+    /* REST TIMER BUTTON */
+    .timer-btn{display:inline-flex;align-items:center;gap:6px;padding:.4rem .8rem;border-radius:var(--radius-full);border:1px solid var(--color-primary);background:var(--color-primary-highlight);color:var(--color-primary);font-size:var(--text-xs);font-weight:700;cursor:pointer}
+    .timer-btn:hover{background:var(--color-primary);color:#fff}
+    /* FLOATING TIMER */
+    .float-timer{position:fixed;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);right:16px;z-index:100;background:var(--color-primary);color:#fff;border-radius:20px;padding:14px 18px;display:none;align-items:center;gap:12px;box-shadow:var(--shadow-lg);min-width:180px}
+    .float-timer.active{display:flex}
+    .float-timer .t-label{font-size:var(--text-xs);opacity:.8;text-transform:uppercase;letter-spacing:.07em}
+    .float-timer .t-time{font-family:var(--font-display);font-size:1.6rem;line-height:1;font-weight:700}
+    .float-timer .t-close{margin-left:auto;background:rgba(255,255,255,.2);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+    /* WEEK TABLE */
+    .week-table{display:grid;gap:var(--space-3)}
+    .row{display:grid;grid-template-columns:1.2fr 1.5fr .9fr;gap:var(--space-3);padding:14px;border:1px solid var(--color-divider);border-radius:16px;background:var(--color-bg);align-items:start;transition:background .2s,border-color .2s}
+    .row.today-row{background:var(--color-primary-highlight);border-color:var(--color-primary)}
+    .row strong{font-size:var(--text-sm)}
+    .muted{color:var(--color-text-muted)}
+    /* PROGRESS SECTION */
+    .weight-input-row{display:flex;gap:10px;align-items:center}
+    .weight-input{flex:1;padding:10px 14px;border-radius:14px;border:1px solid var(--color-border);background:var(--color-bg);font:inherit;font-size:var(--text-base);color:var(--color-text)}
+    .weight-input:focus{outline:2px solid var(--color-primary);border-color:transparent}
+    .chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:12px 0 0}
+    .bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}
+    .bar{width:100%;background:var(--color-primary-highlight);border-radius:6px 6px 0 0;transition:height .4s ease;position:relative;min-height:4px}
+    .bar.active-bar{background:var(--color-primary)}
+    .bar-label{font-size:10px;color:var(--color-text-faint);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+    .bar-val{font-size:10px;color:var(--color-primary);font-weight:700}
+    .progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+    .prog-stat{padding:var(--space-4);background:var(--color-bg);border-radius:var(--radius-lg);border:1px solid var(--color-divider)}
+    .prog-stat strong{display:block;font-size:var(--text-lg);font-family:var(--font-display)}
+    .prog-stat span{font-size:var(--text-xs);color:var(--color-text-muted)}
+    /* SYNC STATUS */
+    .sync-pill{display:inline-flex;align-items:center;gap:6px;padding:.3rem .75rem;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:700;background:var(--color-success);color:#fff;opacity:0;transition:opacity .4s}
+    .sync-pill.show{opacity:1}
+    .sync-dot{width:6px;height:6px;border-radius:50%;background:#fff}
+    /* PILL NAV */
+    .pill-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + var(--space-3));width:min(96vw,760px);z-index:50;background:color-mix(in srgb,var(--color-surface) 88%,transparent);backdrop-filter:blur(18px);border:1px solid var(--color-border);border-radius:24px;box-shadow:var(--shadow-lg);padding:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+    .pill-nav a{min-height:50px;border-radius:16px;display:grid;place-items:center;text-align:center;padding:6px 4px;font-size:11px;font-weight:700;color:var(--color-text-muted)}
+    .pill-nav a.active,.pill-nav a:hover{background:var(--color-primary);color:#fff}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 16px;border-radius:16px;border:1px solid var(--color-border);background:var(--color-surface-2);font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+    .help-box{padding:16px;border-radius:18px;background:color-mix(in srgb,var(--color-orange) 10%,var(--color-surface));border:1px solid color-mix(in srgb,var(--color-orange) 30%,var(--color-border))}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)}
+    .photo{background:var(--color-bg);border:1px solid var(--color-divider);border-radius:16px;padding:12px;min-height:110px;display:grid;place-items:center;text-align:center}
+    .photo svg{width:56px;height:56px;color:var(--color-primary)}
+    .footer-space{height:var(--space-8)}
+    .meals-progress{display:flex;align-items:center;gap:8px;font-size:var(--text-xs);color:var(--color-text-muted)}
+    .meals-bar{flex:1;height:4px;background:var(--color-divider);border-radius:2px;overflow:hidden}
+    .meals-bar-fill{height:100%;background:var(--color-success);border-radius:2px;transition:width .3s}
+    /* WATER TRACKER */
+    .water-tracker{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);background:color-mix(in srgb,var(--color-blue) 10%,var(--color-surface));border:1px solid color-mix(in srgb,var(--color-blue) 25%,var(--color-border));border-radius:var(--radius-lg);flex-wrap:wrap}
+    .water-info{display:flex;align-items:center;gap:var(--space-3)}
+    .water-drops{display:flex;gap:4px;flex-wrap:wrap;max-width:200px}
+    .drop{width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--color-divider);transition:background .2s}
+    .drop.full{background:var(--color-blue)}
+    .water-btns{display:flex;gap:8px;align-items:center}
+    .btn-circle{width:36px;height:36px;border-radius:50%;border:1px solid var(--color-primary);background:var(--color-primary-highlight);color:var(--color-primary);font-size:1.1rem;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:all .15s}
+    .btn-circle:hover{background:var(--color-primary);color:#fff}
+    /* WORKOUT LOG */
+    .workout-log-section{margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--color-divider);display:grid;gap:var(--space-3)}
+    .workout-log-title{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-faint);font-weight:700}
+    .log-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .log-input{width:70px;padding:8px 10px;border-radius:10px;border:1px solid var(--color-border);background:var(--color-bg);font:inherit;font-size:var(--text-xs);color:var(--color-text);text-align:center}
+    .log-input:focus{outline:2px solid var(--color-primary);border-color:transparent}
+    .log-history{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+    .log-set{display:inline-flex;align-items:center;gap:6px;background:var(--color-primary-highlight);border-radius:var(--radius-full);padding:3px 10px;font-size:11px;color:var(--color-primary);font-weight:700}
+    @media(max-width:720px){
+      .stats,.days,.photo-grid,.progress-grid{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr;gap:8px}
+      .hero h2{max-width:14ch}
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING TIMER -->
+<div class="float-timer" id="floatTimer">
+  <div>
+    <div class="t-label">Recupero</div>
+    <div class="t-time" id="timerDisplay">90</div>
+  </div>
+  <button class="t-close" id="timerClose" aria-label="Chiudi timer">✕</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo" aria-label="Fitness Coach logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10h3l2 4 3-8 2 6h6"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Fitness Coach</h1>
+        <p>Piano allenamento + alimentazione</p>
+      </div>
+    </div>
+    <div class="topbar-btns">
+      <span class="sync-pill" id="syncPill"><span class="sync-dot"></span>Salvato</span>
+      <button class="icon-btn" id="authBtn" aria-label="Accedi con Google" style="font-size:11px;font-weight:700;min-width:54px;padding:0 10px;color:var(--color-text-muted)">🔑 Accedi</button>
+      <button class="icon-btn" data-theme-toggle aria-label="Modalità scura">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="app">
+
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="hero-card">
+      <span class="eyebrow">Piano personalizzato • Uomo 22 anni • Focus dimagrimento + massa</span>
+      <h2>La tua app personale da salvare su iPhone.</h2>
+      <p>Qui trovi in un solo posto la tua scheda A/B in palestra, la corsa del sabato, i video tutorial per gli esercizi chiave e il piano alimentare settimanale aggiornato.</p>
+      <div class="stats">
+        <div class="stat"><strong>2x</strong><span>Palestra a settimana</span></div>
+        <div class="stat"><strong>1x</strong><span>Corsa progressiva</span></div>
+        <div class="stat"><strong>~2200</strong><span>Kcal medie giornaliere</span></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="#allenamento">Vai all'allenamento</a>
+        <a class="btn" href="#alimentazione">Vai ai pasti</a>
+      </div>
+      <!-- WATER TRACKER -->
+      <div class="water-tracker">
+        <div class="water-info">
+          <span style="font-size:1.3rem">💧</span>
+          <div>
+            <div style="font-weight:700;font-size:var(--text-sm)">Acqua oggi: <span id="waterCount">0</span>/10</div>
+            <div class="water-drops" id="waterDrops"></div>
+          </div>
+        </div>
+        <div class="water-btns">
+          <button class="btn-circle" onclick="addWater(-1)" aria-label="Rimuovi bicchiere">−</button>
+          <button class="btn-circle" onclick="addWater(1)" aria-label="Aggiungi bicchiere">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="help-box">
+      <strong>Come aggiungerla su iPhone:</strong> apri questa pagina in Safari → tocca <em>Condividi</em> → <em>Aggiungi a Home</em>. Per sincronizzare i dati tra iPhone e PC, premi <strong>🔑 Accedi</strong> in alto e collegati con Google: i tuoi pasti e il peso si sincronizzano via Firebase su tutti i dispositivi.
+    </div>
+  </section>
+
+  <!-- ALLENAMENTO -->
+  <section class="section" id="allenamento">
+    <div class="section-head">
+      <div>
+        <h3>Allenamento settimanale</h3>
+        <p>Scheda A/B + corsa con consigli pratici ad hoc.</p>
+      </div>
+      <span class="badge">Obiettivo: perdere grasso senza perdere muscolo</span>
+    </div>
+    <div class="week-table" id="weekTable">
+      <div class="row" data-day="1"><strong>Lunedì</strong><span>Palestra A — petto, schiena, gambe, core</span><span class="muted">~60 min</span></div>
+      <div class="row" data-day="2"><strong>Martedì</strong><span>Recupero attivo, camminata o stretching leggero</span><span class="muted">20-30 min</span></div>
+      <div class="row" data-day="4"><strong>Giovedì</strong><span>Palestra B — spalle, braccia, catena posteriore, core</span><span class="muted">~60 min</span></div>
+      <div class="row" data-day="6"><strong>Sabato</strong><span>Corsa/camminata progressiva + pizza margherita la sera</span><span class="muted">~60 min</span></div>
+    </div>
+  </section>
+
+  <!-- GUIDA ESERCIZI -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h3>Guida visuale esercizi</h3>
+        <p>Video tutorial per gli esercizi chiave — premi il timer per il recupero.</p>
+      </div>
+    </div>
+
+    <article class="card exercise-card">
+      <div class="exercise-top">
+        <div>
+          <div class="exercise-meta">Palestra A</div>
+          <h4>Panca piana con bilanciere</h4>
+          <p class="muted">4 × 8-10 • recupero 90 sec • petto, tricipiti</p>
+        </div>
+        <a class="btn" href="https://www.youtube.com/watch?v=3CgfAV84cfM" target="_blank" rel="noopener">Apri su YouTube</a>
+      </div>
+      <div class="exercise-actions">
+        <button class="timer-btn" onclick="startTimer(90)">⏱ 90 sec recupero</button>
+        <button class="timer-btn" onclick="startTimer(120)">⏱ 120 sec recupero</button>
+      </div>
+      <iframe src="https://www.youtube.com/embed/3CgfAV84cfM" title="Tutorial panca piana" loading="lazy" allowfullscreen></iframe>
+      <ul class="tips">
+        <li>Stringi le scapole prima di staccare il bilanciere.</li>
+        <li>Scendi controllato in 2 sec e spingi senza rimbalzare.</li>
+        <li>Fermati 1-2 ripetizioni prima del cedimento.</li>
+      </ul>
+      <div class="workout-log-section">
+        <div class="workout-log-title">📋 Log serie oggi</div>
+        <div class="log-form">
+          <input type="number" class="log-input" id="panca_kg" placeholder="Kg" min="0" step="0.5">
+          <input type="number" class="log-input" id="panca_reps" placeholder="Reps" min="0">
+          <button class="timer-btn" onclick="saveSet('panca','panca_kg','panca_reps')">+ Salva set</button>
+        </div>
+        <div class="log-history" id="panca_history"></div>
+      </div>
+    </article>
+
+    <article class="card exercise-card">
+      <div class="exercise-top">
+        <div>
+          <div class="exercise-meta">Palestra A</div>
+          <h4>Squat con bilanciere</h4>
+          <p class="muted">4 × 8-10 • recupero 120 sec • quadricipiti, glutei</p>
+        </div>
+        <a class="btn" href="https://www.youtube.com/watch?v=kJQH55N3pjU" target="_blank" rel="noopener">Apri su YouTube</a>
+      </div>
+      <div class="exercise-actions">
+        <button class="timer-btn" onclick="startTimer(90)">⏱ 90 sec recupero</button>
+        <button class="timer-btn" onclick="startTimer(120)">⏱ 120 sec recupero</button>
+      </div>
+      <iframe src="https://www.youtube.com/embed/kJQH55N3pjU" title="Tutorial squat" loading="lazy" allowfullscreen></iframe>
+      <ul class="tips">
+        <li>Scendi fin dove riesci mantenendo i talloni ben appoggiati.</li>
+        <li>Ginocchia in linea con la punta dei piedi.</li>
+        <li>Recupero ampio e tecnica pulita prima di alzare i carichi.</li>
+      </ul>
+      <div class="workout-log-section">
+        <div class="workout-log-title">📋 Log serie oggi</div>
+        <div class="log-form">
+          <input type="number" class="log-input" id="squat_kg" placeholder="Kg" min="0" step="0.5">
+          <input type="number" class="log-input" id="squat_reps" placeholder="Reps" min="0">
+          <button class="timer-btn" onclick="saveSet('squat','squat_kg','squat_reps')">+ Salva set</button>
+        </div>
+        <div class="log-history" id="squat_history"></div>
+      </div>
+    </article>
+
+    <article class="card exercise-card">
+      <div class="exercise-top">
+        <div>
+          <div class="exercise-meta">Palestra A</div>
+          <h4>Lat machine</h4>
+          <p class="muted">4 × 10-12 • recupero 90 sec • dorsali</p>
+        </div>
+        <a class="btn" href="https://www.youtube.com/watch?v=P8QKoy5sjv8" target="_blank" rel="noopener">Apri su YouTube</a>
+      </div>
+      <div class="exercise-actions">
+        <button class="timer-btn" onclick="startTimer(90)">⏱ 90 sec recupero</button>
+      </div>
+      <iframe src="https://www.youtube.com/embed/P8QKoy5sjv8" title="Tutorial lat machine" loading="lazy" allowfullscreen></iframe>
+      <div class="workout-log-section">
+        <div class="workout-log-title">📋 Log serie oggi</div>
+        <div class="log-form">
+          <input type="number" class="log-input" id="lat_kg" placeholder="Kg" min="0" step="0.5">
+          <input type="number" class="log-input" id="lat_reps" placeholder="Reps" min="0">
+          <button class="timer-btn" onclick="saveSet('lat','lat_kg','lat_reps')">+ Salva set</button>
+        </div>
+        <div class="log-history" id="lat_history"></div>
+      </div>
+    </article>
+
+    <article class="card exercise-card">
+      <div class="exercise-top">
+        <div>
+          <div class="exercise-meta">Palestra B</div>
+          <h4>Stacco rumeno con manubri</h4>
+          <p class="muted">4 × 10 • recupero 90 sec • femorali, glutei</p>
+        </div>
+        <a class="btn" href="https://www.youtube.com/watch?v=akRJzuHmYKU" target="_blank" rel="noopener">Apri su YouTube</a>
+      </div>
+      <div class="exercise-actions">
+        <button class="timer-btn" onclick="startTimer(90)">⏱ 90 sec recupero</button>
+        <button class="timer-btn" onclick="startTimer(120)">⏱ 120 sec recupero</button>
+      </div>
+      <iframe src="https://www.youtube.com/embed/akRJzuHmYKU" title="Tutorial stacco rumeno" loading="lazy" allowfullscreen></iframe>
+      <div class="workout-log-section">
+        <div class="workout-log-title">📋 Log serie oggi</div>
+        <div class="log-form">
+          <input type="number" class="log-input" id="stacco_kg" placeholder="Kg" min="0" step="0.5">
+          <input type="number" class="log-input" id="stacco_reps" placeholder="Reps" min="0">
+          <button class="timer-btn" onclick="saveSet('stacco','stacco_kg','stacco_reps')">+ Salva set</button>
+        </div>
+        <div class="log-history" id="stacco_history"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SCHEDA PALESTRA -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h3>Scheda palestra</h3>
+        <p>Esecuzione semplice, volume gestibile e focus sui fondamentali.</p>
+      </div>
+    </div>
+    <div class="grid days">
+      <article class="card day-card" data-gym="1">
+        <span class="badge">Lunedì • Scheda A</span>
+        <h4>Petto • Schiena • Gambe • Core</h4>
+        <ul>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Riscaldamento</div>5 min cyclette + mobilità spalle/anche + jumping jack</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Petto</div>Panca piana 4×8-10 • Panca inclinata manubri 3×10-12 • Croci ai cavi 3×12-15</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Schiena</div>Lat machine 4×10-12 • Rematore 3×10 • Pulley basso 3×12-15</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Gambe</div>Squat 4×8-10 • Leg press 3×12 • Leg curl 3×12-15 • Calf raises 3×15-20</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Core</div>Plank 3×45-60 sec • Russian twist 3×20</div></li>
+        </ul>
+      </article>
+      <article class="card day-card" data-gym="4">
+        <span class="badge">Giovedì • Scheda B</span>
+        <h4>Spalle • Braccia • Catena posteriore • Core</h4>
+        <ul>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Riscaldamento</div>5 min rower/cyclette + band pull-apart + mobilità spalle</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Spalle</div>Military press 4×8-10 • Alzate laterali 3×12-15 • Face pull 3×15</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Braccia</div>Curl EZ 3×10-12 • Curl alternati 3×12 • French press 3×10-12 • Pushdown 3×12-15</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Posteriori</div>Stacco rumeno 4×10 • Hip thrust 3×12 • Leg curl 3×12-15</div></li>
+          <li class="meal-li"><div class="meal-content"><div class="meal-time">Core</div>Dead bug 3×10/lato • Hollow hold 3×30-40 sec</div></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ALIMENTAZIONE -->
+  <section class="section" id="alimentazione">
+    <div class="section-head">
+      <div>
+        <h3>Piano alimentare</h3>
+        <p>Strutturato sulle tue preferenze. Tocca ✓ per spuntare ogni pasto.</p>
+      </div>
+      <span class="badge">Spuntino pratico da portare fuori</span>
+    </div>
+    <div class="grid days" id="mealGrid">
+
+      <article class="card day-card" data-mealday="1">
+        <span class="badge">Lunedì • Palestra</span>
+        <div class="meals-progress"><span id="mp-1">0/5 pasti</span><div class="meals-bar"><div class="meals-bar-fill" id="mpb-1" style="width:0%"></div></div></div>
+        <ul>
+          <li class="meal-li" data-day="1" data-meal="0"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Colazione</div>3 fette pane integrale + 30g crema arachidi + 200ml latte p.s. + 1 banana</div></li>
+          <li class="meal-li" data-day="1" data-meal="1"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Spuntino</div>Barretta proteica • alternativa: banana + 30g mandorle</div></li>
+          <li class="meal-li" data-day="1" data-meal="2"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pranzo</div>100g riso integrale + 150g pollo grigliato + zucchine + 10g olio EVO</div></li>
+          <li class="meal-li" data-day="1" data-meal="3"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pre workout</div>1 banana + 2 gallette di riso</div></li>
+          <li class="meal-li" data-day="1" data-meal="4"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Cena</div>150g tacchino + 100g riso basmati + broccoli + 10g olio EVO</div></li>
+        </ul>
+      </article>
+
+      <article class="card day-card" data-mealday="2">
+        <span class="badge">Martedì • Riposo</span>
+        <div class="meals-progress"><span id="mp-2">0/5 pasti</span><div class="meals-bar"><div class="meals-bar-fill" id="mpb-2" style="width:0%"></div></div></div>
+        <ul>
+          <li class="meal-li" data-day="2" data-meal="0"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Colazione</div>Pane integrale + ricotta + miele + latte p.s. + kiwi</div></li>
+          <li class="meal-li" data-day="2" data-meal="1"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Spuntino</div>30g mix frutta secca + 1 frutto</div></li>
+          <li class="meal-li" data-day="2" data-meal="2"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pranzo</div>100g riso basmati + 150g manzo magro + pomodoro + insalata</div></li>
+          <li class="meal-li" data-day="2" data-meal="3"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Merenda</div>Yogurt greco 0% + 15g cioccolato fondente</div></li>
+          <li class="meal-li" data-day="2" data-meal="4"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Cena</div>200g pollo al forno + verdure grigliate + 60g pane integrale</div></li>
+        </ul>
+      </article>
+
+      <article class="card day-card" data-mealday="3">
+        <span class="badge">Mercoledì • Riposo</span>
+        <div class="meals-progress"><span id="mp-3">0/5 pasti</span><div class="meals-bar"><div class="meals-bar-fill" id="mpb-3" style="width:0%"></div></div></div>
+        <ul>
+          <li class="meal-li" data-day="3" data-meal="0"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Colazione</div>Pane integrale + crema arachidi + latte p.s. + arancia</div></li>
+          <li class="meal-li" data-day="3" data-meal="1"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Spuntino</div>Barretta proteica • alternativa: gallette di riso + crema arachidi</div></li>
+          <li class="meal-li" data-day="3" data-meal="2"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pranzo</div>100g riso integrale + 150g pollo al curry + zucchine</div></li>
+          <li class="meal-li" data-day="3" data-meal="3"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Merenda</div>Fiocchi di latte o yogurt greco 0%</div></li>
+          <li class="meal-li" data-day="3" data-meal="4"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Cena</div>Frittata 1 uovo + 2 albumi + ceci/lenticchie + verdure + pane integrale</div></li>
+        </ul>
+      </article>
+
+      <article class="card day-card" data-mealday="4">
+        <span class="badge">Giovedì • Palestra</span>
+        <div class="meals-progress"><span id="mp-4">0/5 pasti</span><div class="meals-bar"><div class="meals-bar-fill" id="mpb-4" style="width:0%"></div></div></div>
+        <ul>
+          <li class="meal-li" data-day="4" data-meal="0"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Colazione</div>Pane integrale + ricotta + miele + latte p.s. + banana</div></li>
+          <li class="meal-li" data-day="4" data-meal="1"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Spuntino</div>Banana + 30g mandorle</div></li>
+          <li class="meal-li" data-day="4" data-meal="2"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pranzo</div>100g riso basmati + 200g spezzatino manzo magro + spinaci</div></li>
+          <li class="meal-li" data-day="4" data-meal="3"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pre workout</div>1 banana + 2 gallette di riso</div></li>
+          <li class="meal-li" data-day="4" data-meal="4"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Cena</div>200g pollo + 100g riso integrale + broccoli</div></li>
+        </ul>
+      </article>
+
+      <article class="card day-card" data-mealday="5">
+        <span class="badge">Venerdì • Riposo</span>
+        <div class="meals-progress"><span id="mp-5">0/5 pasti</span><div class="meals-bar"><div class="meals-bar-fill" id="mpb-5" style="width:0%"></div></div></div>
+        <ul>
+          <li class="meal-li" data-day="5" data-meal="0"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Colazione</div>Pane integrale + crema arachidi + latte p.s. + pera</div></li>
+          <li class="meal-li" data-day="5" data-meal="1"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Spuntino</div>Frutta secca mista + mela</div></li>
+          <li class="meal-li" data-day="5" data-meal="2"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pranzo</div>90g pasta integrale + ragù di tacchino + insalata</div></li>
+          <li class="meal-li" data-day="5" data-meal="3"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Merenda</div>Yogurt greco 0% + 20g noci</div></li>
+          <li class="meal-li" data-day="5" data-meal="4"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Cena</div>Hamburger manzo magro + patate al forno + insalata</div></li>
+        </ul>
+      </article>
+
+      <article class="card day-card" data-mealday="6">
+        <span class="badge">Sabato • Corsa</span>
+        <div class="meals-progress"><span id="mp-6">0/5 pasti</span><div class="meals-bar"><div class="meals-bar-fill" id="mpb-6" style="width:0%"></div></div></div>
+        <ul>
+          <li class="meal-li" data-day="6" data-meal="0"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Colazione</div>Pane integrale + crema arachidi + latte p.s. + banana</div></li>
+          <li class="meal-li" data-day="6" data-meal="1"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Spuntino</div>Barretta proteica • alternativa: banana + mandorle</div></li>
+          <li class="meal-li" data-day="6" data-meal="2"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pranzo</div>100g riso integrale + 150g pollo + spinaci</div></li>
+          <li class="meal-li" data-day="6" data-meal="3"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pre/Post corsa</div>Banana prima + 30g whey dopo</div></li>
+          <li class="meal-li" data-day="6" data-meal="4"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Cena</div>Pizza margherita 🍕</div></li>
+        </ul>
+      </article>
+
+      <article class="card day-card" data-mealday="0">
+        <span class="badge">Domenica • Libero</span>
+        <div class="meals-progress"><span id="mp-0">0/4 pasti</span><div class="meals-bar"><div class="meals-bar-fill" id="mpb-0" style="width:0%"></div></div></div>
+        <ul>
+          <li class="meal-li" data-day="0" data-meal="0"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Colazione</div>Pane integrale + crema arachidi + latte p.s. + 1 frutto</div></li>
+          <li class="meal-li" data-day="0" data-meal="1"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Spuntino</div>Frutta secca mista + frutto</div></li>
+          <li class="meal-li" data-day="0" data-meal="2"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Pranzo</div>Libero / non programmato</div></li>
+          <li class="meal-li" data-day="0" data-meal="3"><button class="meal-check" aria-label="Segna come fatto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><div class="meal-content"><div class="meal-time">Cena</div>200g fesa di tacchino + 100g riso integrale + verdure</div></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONSIGLI -->
+  <section class="section" id="consigli">
+    <div class="section-head">
+      <div>
+        <h3>Consigli ad hoc</h3>
+        <p>Le regole semplici che fanno funzionare davvero il piano.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <ul class="tips">
+          <li>Usa un deficit moderato: non tagliare troppo le calorie se vuoi mantenere i carichi in palestra.</li>
+          <li>Tieni alte le proteine ogni giorno e non saltare i pasti più vicini all'allenamento.</li>
+          <li>Quando completi tutte le serie con tecnica pulita, aumenta poco il carico.</li>
+          <li>Il riso resta la tua fonte principale di carboidrati; la pasta rimane solo una volta a settimana.</li>
+          <li>Se una settimana ti senti scarico, riduci il cardio ma non togliere del tutto i pesi.</li>
+          <li>Controlla peso e girovita 1 volta a settimana, sempre nelle stesse condizioni.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESSO -->
+  <section class="section" id="progresso">
+    <div class="section-head">
+      <div>
+        <h3>Progresso</h3>
+        <p>Log settimanale del peso — dati sincronizzati su tutti i dispositivi.</p>
+      </div>
+    </div>
+    <div class="card" style="display:grid;gap:var(--space-4)">
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Registra peso di oggi</div>
+        <div class="weight-input-row">
+          <input class="weight-input" type="number" id="weightInput" min="40" max="200" step="0.1" placeholder="es. 78.5 kg">
+          <button class="btn primary" onclick="saveWeight()">Salva</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:4px;font-size:var(--text-sm)">Ultime 8 settimane</div>
+        <div class="chart" id="weightChart"><p class="muted" style="font-size:var(--text-xs)">Nessun dato ancora. Salva il primo peso!</p></div>
+      </div>
+      <div class="progress-grid" id="progressStats">
+        <div class="prog-stat"><strong id="statCurrent">—</strong><span>Peso attuale</span></div>
+        <div class="prog-stat"><strong id="statDelta">—</strong><span>Variazione</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-space"></div>
+</main>
+
+<nav class="pill-nav" aria-label="Navigazione rapida">
+  <a href="#home" class="active">Home</a>
+  <a href="#allenamento">Workout</a>
+  <a href="#alimentazione">Pasti</a>
+  <a href="#consigli">Consigli</a>
+  <a href="#progresso">📊</a>
+</nav>
+
+<!-- Firebase SDK (compat v10) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+(function(){
+  /* ── FIREBASE CONFIG ── sostituisci con i tuoi valori dal progetto Firebase ── */
+  const FIREBASE_CONFIG = {
+    apiKey:            "xyz",
+    authDomain:        "mp-fitness-app.firebaseapp.com",
+    projectId:         "mp-fitness-app",
+    storageBucket:     "mp-fitness-app.firebasestorage.app",
+    messagingSenderId: "876096787989",
+    appId:             "1:876096787989:web:f870fb03e9c8cc5969601c"
+  };
+
+  /* ── FIREBASE INIT ── */
+  let _db = null, _auth = null, _user = null;
+  (function tryInitFirebase(){
+    try {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      _db   = firebase.firestore();
+      _auth = firebase.auth();
+      _auth.onAuthStateChanged(async user => {
+        _user = user;
+        updateAuthUI(user);
+        if (user) {
+          // Ricarica dati dal cloud dopo il login
+          await initMeals();
+          await loadWeightData();
+        }
+      });
+    } catch(e){ console.warn('[Firebase] init fallito – si usa solo localStorage', e); }
+  })();
+
+  function _docId(key){ return btoa(unescape(encodeURIComponent(key))).replace(/[=+/]/g,'_'); }
+
+  /* ── STORAGE ABSTRACTION (Firebase Firestore + localStorage fallback) ── */
+  async function save(key, val) {
+    const str = JSON.stringify(val);
+    try { localStorage.setItem(key, str); } catch(e){}
+    if (_db && _user) {
+      try {
+        await _db.collection('users').doc(_user.uid)
+          .collection('data').doc(_docId(key))
+          .set({ key, value: str, ts: Date.now() });
+      } catch(e){ console.warn('[Firebase] save error', e); }
+    }
+    showSyncPill();
+  }
+
+  async function load(key) {
+    if (_db && _user) {
+      try {
+        const snap = await _db.collection('users').doc(_user.uid)
+          .collection('data').doc(_docId(key)).get();
+        if (snap.exists && snap.data().value !== undefined)
+          return JSON.parse(snap.data().value);
+      } catch(e){ console.warn('[Firebase] load error', e); }
+    }
+    try { const v = localStorage.getItem(key); if(v !== null) return JSON.parse(v); } catch(e){}
+    return null;
+  }
+
+  /* ── AUTH UI ── */
+  function updateAuthUI(user) {
+    const btn = document.getElementById('authBtn');
+    if (!btn) return;
+    if (user) {
+      btn.textContent = (user.displayName||'').split(' ')[0] || '👤';
+      btn.title = `Connesso come ${user.email} — clicca per uscire`;
+      btn.onclick = () => _auth.signOut();
+      btn.style.color = 'var(--color-primary)';
+    } else {
+      btn.textContent = '🔑 Accedi';
+      btn.title = 'Accedi con Google per sincronizzare i dati';
+      btn.onclick = () => _auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      btn.style.color = 'var(--color-text-muted)';
+    }
+  }
+
+  /* ── SYNC PILL ── */
+  let syncTimeout;
+  function showSyncPill(){
+    const p = document.getElementById('syncPill');
+    p.innerHTML = _user
+      ? '<span class="sync-dot"></span>☁️ Sync Firebase'
+      : '<span class="sync-dot"></span>Salvato';
+    p.classList.add('show');
+    clearTimeout(syncTimeout);
+    syncTimeout = setTimeout(()=>p.classList.remove('show'), 2500);
+  }
+
+  /* ── THEME ── */
+  const root = document.documentElement;
+  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const setIcon = () => { toggle.innerHTML = theme === 'dark'
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  };
+  setIcon();
+  toggle.addEventListener('click', () => { theme = theme==='dark'?'light':'dark'; root.setAttribute('data-theme',theme); setIcon(); });
+
+  /* ── TODAY HIGHLIGHT ── */
+  const todayDow = new Date().getDay(); // 0=Dom,1=Lun,...
+  document.querySelectorAll('.row[data-day]').forEach(row=>{
+    if(parseInt(row.dataset.day) === todayDow) row.classList.add('today-row');
+  });
+  document.querySelectorAll('[data-mealday]').forEach(card=>{
+    if(parseInt(card.dataset.mealday) === todayDow){
+      card.classList.add('today-card');
+      const b = card.querySelector('.badge');
+      if(b){ b.classList.add('today-badge'); b.textContent = '⭐ Oggi — ' + b.textContent; }
+    }
+  });
+
+  /* ── MEAL TRACKER ── */
+  const todayKey = () => new Date().toISOString().slice(0,10);
+
+  function mealStorageKey(day, meal){ return `meal:${day}:${meal}`; }
+
+  function updateMealProgress(day){
+    const items = document.querySelectorAll(`.meal-li[data-day="${day}"]`);
+    const total = items.length;
+    const done = [...items].filter(li=>li.classList.contains('done-meal')).length;
+    const el = document.getElementById(`mp-${day}`);
+    const bar = document.getElementById(`mpb-${day}`);
+    if(el) el.textContent = `${done}/${total} pasti`;
+    if(bar) bar.style.width = `${(done/total)*100}%`;
+  }
+
+  async function initMeals(){
+    const items = document.querySelectorAll('.meal-li[data-day][data-meal]');
+    for(const li of items){
+      const day = li.dataset.day, meal = li.dataset.meal;
+      const key = `meal:${todayKey()}:${day}:${meal}`;
+      const val = await load(key);
+      if(val){
+        li.classList.add('done-meal');
+        li.querySelector('.meal-check').classList.add('checked');
+      }
+    }
+    [0,1,2,3,4,5,6].forEach(d=>updateMealProgress(d));
+  }
+
+  document.querySelectorAll('.meal-check').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const li = btn.closest('.meal-li');
+      const day = li.dataset.day, meal = li.dataset.meal;
+      const key = `meal:${todayKey()}:${day}:${meal}`;
+      const isDone = li.classList.toggle('done-meal');
+      btn.classList.toggle('checked', isDone);
+      await save(key, isDone ? 1 : 0);
+      updateMealProgress(day);
+    });
+  });
+
+  /* ── REST TIMER ── */
+  let timerInterval = null, timerSec = 0;
+  const floatTimer = document.getElementById('floatTimer');
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timerClose = document.getElementById('timerClose');
+
+  // Suono al termine (Web Audio API — funziona anche su mobile)
+  function playBeep(){
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.3, 0.6].forEach(offset => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = 'sine'; osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.4, ctx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.2);
+        osc.start(ctx.currentTime + offset);
+        osc.stop(ctx.currentTime + offset + 0.25);
+      });
+    } catch(e){}
+  }
+
+  window.startTimer = function(seconds){
+    clearInterval(timerInterval);
+    timerSec = seconds;
+    floatTimer.classList.add('active');
+    timerDisplay.textContent = timerSec;
+    timerInterval = setInterval(()=>{
+      timerSec--;
+      timerDisplay.textContent = timerSec;
+      if(timerSec <= 0){
+        clearInterval(timerInterval);
+        timerDisplay.textContent = '✓';
+        playBeep();
+        if('vibrate' in navigator) navigator.vibrate([200,100,200]);
+        setTimeout(()=>floatTimer.classList.remove('active'), 3000);
+      }
+    }, 1000);
+  };
+  timerClose.addEventListener('click', ()=>{ clearInterval(timerInterval); floatTimer.classList.remove('active'); });
+
+  /* ── WEIGHT TRACKER ── */
+  let weightData = {};
+
+  async function loadWeightData(){
+    const stored = await load('weightLog');
+    weightData = stored || {};
+    renderChart();
+  }
+
+  window.saveWeight = async function(){
+    const input = document.getElementById('weightInput');
+    const val = parseFloat(input.value);
+    if(isNaN(val) || val < 30 || val > 300){ input.focus(); return; }
+    const key = todayKey();
+    weightData[key] = val;
+    await save('weightLog', weightData);
+    input.value = '';
+    renderChart();
+  };
+
+  function renderChart(){
+    const chart = document.getElementById('weightChart');
+    const keys = Object.keys(weightData).sort();
+    const recent = keys.slice(-8);
+    if(recent.length === 0){
+      chart.innerHTML = '<p class="muted" style="font-size:var(--text-xs)">Nessun dato ancora. Salva il primo peso!</p>';
+      document.getElementById('statCurrent').textContent = '—';
+      document.getElementById('statDelta').textContent = '—';
+      return;
+    }
+    const vals = recent.map(k=>weightData[k]);
+    const minV = Math.min(...vals) - 1;
+    const maxV = Math.max(...vals) + 1;
+    const range = maxV - minV || 1;
+    const todayStr = todayKey();
+
+    chart.innerHTML = recent.map((k,i)=>{
+      const v = vals[i];
+      const h = Math.max(8, Math.round(((v - minV)/range) * 100));
+      const label = k.slice(5).replace('-','/');
+      const isToday = k === todayStr;
+      return `<div class="bar-col">
+        <div class="bar-val">${v}</div>
+        <div class="bar ${isToday?'active-bar':''}" style="height:${h}px"></div>
+        <div class="bar-label">${label}</div>
+      </div>`;
+    }).join('');
+
+    const last = vals[vals.length-1];
+    document.getElementById('statCurrent').textContent = last + ' kg';
+    if(vals.length > 1){
+      const delta = (last - vals[vals.length-2]).toFixed(1);
+      const sign = delta > 0 ? '+' : '';
+      document.getElementById('statDelta').textContent = sign + delta + ' kg';
+    } else {
+      document.getElementById('statDelta').textContent = '—';
+    }
+  }
+
+  /* ── SCROLLSPY NAV ── */
+  const links = [...document.querySelectorAll('.pill-nav a')];
+  const sections = links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id='#'+entry.target.id;
+        links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===id));
+      }
+    });
+  },{rootMargin:'-35% 0px -45% 0px',threshold:0.01});
+  sections.forEach(s=>observer.observe(s));
+
+  /* ── WATER TRACKER ── */
+  const TODAY = new Date().toISOString().slice(0,10);
+
+  function renderDrops(count){
+    const drops = document.getElementById('waterDrops');
+    if(!drops) return;
+    drops.innerHTML = Array.from({length:10}, (_,i) =>
+      `<div class="drop${i < count ? ' full' : ''}"></div>`
+    ).join('');
+    const label = document.getElementById('waterCount');
+    if(label) label.textContent = count;
+  }
+
+  window.addWater = async function(delta){
+    let count = (await load('water_'+TODAY)) || 0;
+    count = Math.max(0, Math.min(10, count + delta));
+    await save('water_'+TODAY, count);
+    renderDrops(count);
+  };
+
+  async function loadWater(){
+    const count = (await load('water_'+TODAY)) || 0;
+    renderDrops(count);
+  }
+
+  /* ── WORKOUT LOG ── */
+  const EXERCISES = ['panca','squat','lat','stacco'];
+
+  async function loadWorkoutLogs(){
+    for(const ex of EXERCISES){
+      const sets = (await load('sets_'+ex+'_'+TODAY)) || [];
+      renderSets(ex, sets);
+    }
+  }
+
+  function renderSets(ex, sets){
+    const el = document.getElementById(ex+'_history');
+    if(!el) return;
+    if(sets.length === 0){ el.innerHTML = '<span style="color:var(--color-text-faint);font-size:11px">Nessun set ancora.</span>'; return; }
+    el.innerHTML = sets.map((s,i) =>
+      `<div class="log-set">Set ${i+1}: ${s.kg} kg × ${s.reps} reps</div>`
+    ).join('');
+  }
+
+  window.saveSet = async function(ex, kgId, repsId){
+    const kg   = parseFloat(document.getElementById(kgId).value);
+    const reps = parseInt(document.getElementById(repsId).value);
+    if(isNaN(kg) || isNaN(reps) || kg <= 0 || reps <= 0) return;
+    const sets = (await load('sets_'+ex+'_'+TODAY)) || [];
+    sets.push({kg, reps});
+    await save('sets_'+ex+'_'+TODAY, sets);
+    renderSets(ex, sets);
+    document.getElementById(kgId).value  = '';
+    document.getElementById(repsId).value = '';
+  };
+
+  /* ── INIT ── */
+  initMeals();
+  loadWeightData();
+  loadWater();
+  loadWorkoutLogs();
+})();
+</script>
+</body>
+</html>
